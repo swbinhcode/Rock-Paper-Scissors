@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function getComputerChoice() {
+            let random = Math.random()
+            if (random <= 1 / 3) {
+                return "rock"
+            } else if (random <= 2 / 3) {
+                return "paper"
+            } else {
+                return "scissors"
+            }
+        }
+
+        function getHumanChoice() {
+            let choice = prompt("Your choice: ")
+            choice = choice.toLowerCase()
+            return choice
+        }
+
+        let humanScore = 0
+        let computerScore = 0
+
+
+        function playRound(humanChoice, computerChoice) {
+            if (humanChoice === computerChoice) {
+                console.log("Tie!");
+            }
+            else if (humanChoice === "rock" && computerChoice === "scissors") {
+                console.log("You win! Rock beats Scissors");
+                humanScore++
+            }
+            else if (humanChoice === "paper" && computerChoice === "rock") {
+                console.log("You win! Paper beats Rock");
+                humanScore++
+            }
+            else if (humanChoice === "scissors" && computerChoice === "paper") {
+                console.log("You win! Scissors beats Paper");
+                humanScore++
+            }
+            else if (
+                humanChoice === "rock" ||
+                humanChoice === "paper" ||
+                humanChoice === "scissors"
+            ) {
+                console.log("You lose!");
+                computerScore++
+            }
+            else {
+                console.log("Your choice must be rock, paper, or scissors.");
+            }
+        }
+
+        function playGame() {
+            for (let i = 0; i < 5; i++) {
+                const computerSelection = getComputerChoice()
+                const humanSelection = getHumanChoice()
+                playRound(humanSelection, computerSelection)
+            }
+        }
+        playGame()
+        console.log("Computer Score: " + computerScore)
+        console.log("Human Score: " + humanScore)
+
+    </script>
+</body>
+
+</html>
